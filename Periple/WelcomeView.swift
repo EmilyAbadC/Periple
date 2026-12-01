@@ -17,9 +17,12 @@ struct WelcomeView: View {
                         .frame(width: 200, height: 200)
                         .offset(x: 150, y: -160)
 
-                    RoundedRectangle(cornerRadius: 2)
-                        .fill(AppColors.orange)
+                    // Left travel photograph
+                    Image("welcome_travel")
+                        .resizable()
+                        .scaledToFill()
                         .frame(width: 175, height: 220)
+                        .clipped()
                         .padding(7)
                         .background(.white)
                         .rotationEffect(.degrees(-14))
@@ -45,7 +48,7 @@ struct WelcomeView: View {
                 .clipped()
 
                 // Welcome content
-                VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 28) {
 
                     HStack(spacing: 5) {
                         Image(systemName: "leaf.fill")
@@ -71,6 +74,10 @@ struct WelcomeView: View {
                         .font(.system(size: 16))
                         .foregroundStyle(AppColors.darkTeal.opacity(0.75))
                         .lineSpacing(5)
+                        .fixedSize(horizontal: false, vertical: true)
+                    
+                    Spacer()
+                        .frame(height: 5)
 
                     Button(action: onStart) {
                         HStack {
@@ -97,7 +104,8 @@ struct WelcomeView: View {
                         .foregroundStyle(AppColors.teal)
                         .frame(maxWidth: .infinity)
 
-                    Spacer(minLength: 0)
+                    Spacer()
+                        .frame(height: 24)
                 }
                 .padding(28)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
