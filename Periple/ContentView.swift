@@ -23,7 +23,11 @@ struct ContentView: View {
                 )
 
             default:
-                MainTabView()
+                MainTabView(
+                    onBack: {
+                        navigate(to: 1)
+                    }
+                )
             }
         }
         .preferredColorScheme(.light)

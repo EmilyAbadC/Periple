@@ -7,8 +7,12 @@
 import SwiftUI
 
 struct HomeView: View {
+
+    // MARK: - Navigation Actions
+
     var onDiscover: () -> Void
     var onItinerary: () -> Void
+    var onBack: () -> Void
 
     @State private var showTripInfo = false
 
@@ -40,7 +44,20 @@ struct HomeView: View {
                     )
 
                     VStack(alignment: .leading, spacing: 8) {
-                        HStack {
+                        HStack(spacing: 12) {
+
+                            // Back button to return to trip setup
+                            Button(action: onBack) {
+                                Image(systemName: "chevron.left")
+                                    .font(.system(size: 16, weight: .semibold))
+                                    .foregroundStyle(AppColors.darkTeal)
+                                    .frame(width: 40, height: 40)
+                                    .background(AppColors.cream)
+                                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Back to trip setup")
+
                             Label("Périple", systemImage: "leaf.fill")
                                 .font(.system(size: 22, weight: .bold))
 
@@ -237,6 +254,12 @@ struct HomeView: View {
     }
 }
 
+// MARK: - Preview
+
 #Preview {
-    HomeView(onDiscover: {}, onItinerary: {})
+    HomeView(
+        onDiscover: {},
+        onItinerary: {},
+        onBack: {}
+    )
 }

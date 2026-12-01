@@ -7,6 +7,11 @@
 import SwiftUI
 
 struct MainTabView: View {
+
+    // MARK: - Properties
+
+    var onBack: () -> Void
+
     @State private var selectedTab = 0
 
     var body: some View {
@@ -21,7 +26,8 @@ struct MainTabView: View {
                         },
                         onItinerary: {
                             selectedTab = 2
-                        }
+                        },
+                        onBack: onBack
                     )
 
                 case 1:
@@ -99,6 +105,6 @@ struct MainTabView: View {
 }
 
 #Preview {
-    MainTabView()
+    MainTabView(onBack: {})
 }
 
