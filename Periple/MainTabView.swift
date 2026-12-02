@@ -31,10 +31,9 @@ struct MainTabView: View {
                     )
 
                 case 1:
-                    placeholder(
-                        title: "Discover places",
-                        icon: "safari"
-                    )
+                    DiscoverView(onBack: {
+                        selectedTab = 0
+                    })
 
                 default:
                     placeholder(
