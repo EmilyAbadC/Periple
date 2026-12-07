@@ -275,6 +275,8 @@ struct DiscoverView: View {
             ZStack(alignment: .top) {
                 destinationImage(place)
                     .frame(height: 175)
+                    .clipped()
+                    .contentShape(Rectangle())
                     .onTapGesture {
                         selectedPlace = place
                     }
