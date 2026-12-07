@@ -36,10 +36,9 @@ struct MainTabView: View {
                     })
 
                 default:
-                    placeholder(
-                        title: "My itinerary",
-                        icon: "calendar"
-                    )
+                    ItineraryView(onBack: {
+                        selectedTab = 0
+                    })
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

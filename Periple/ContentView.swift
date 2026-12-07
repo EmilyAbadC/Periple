@@ -17,7 +17,14 @@ struct ContentView: View {
                     onBack: {
                         navigate(to: 0)
                     },
-                    onCreate: {
+                    
+                    onCreate: { trip in
+                        if let data = try? JSONEncoder().encode(trip) {
+                            UserDefaults.standard.set(
+                                data,
+                                forKey: "periple.savedTrip"
+                            )
+                        }
                         navigate(to: 2)
                     }
                 )

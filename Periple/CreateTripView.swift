@@ -3,7 +3,7 @@ import SwiftUI
 
 struct CreateTripView: View {
     var onBack: () -> Void
-    var onCreate: () -> Void
+    var onCreate: (Trip) -> Void
 
     @State private var destination = "Paris, France"
     @State private var startDate = Date()
@@ -169,7 +169,16 @@ struct CreateTripView: View {
                 }
 
                 // Create trip button
-                Button(action: onCreate) {
+                Button {
+                    let trip = Trip(
+                        destination: destination.trimmingCharacters(in: .whitespacesAndNewlines),
+                        startDate: startDate,
+                        endDate: endDate,
+                        vibe: selectedVibe
+                    )
+                    onCreate(trip)
+                } label: {
+                    
                     HStack {
                         Text("Create my trip")
                             .fontWeight(.semibold)
@@ -229,5 +238,5 @@ struct CreateTripView: View {
 }
 
 #Preview {
-    CreateTripView(onBack: {}, onCreate: {})
+    CreateTripView(onBack: {}, onCreate: { _ in })
 }
